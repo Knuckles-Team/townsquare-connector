@@ -12,6 +12,10 @@ from .crime_chicago_resource import (
     CRIME_CHICAGO_RESOURCE_CONTRACTS,
     CRIME_CHICAGO_RESOURCE_LINKS,
 )
+from .school_tiger_arcgis import (
+    SCHOOL_TIGER_ARCGIS_CONTRACTS,
+    SCHOOL_TIGER_ARCGIS_LINKS,
+)
 from .school_urban_api import SCHOOL_URBAN_API_CONTRACTS, SCHOOL_URBAN_API_LINKS
 from .socrata_api import SOCRATA_API_CONTRACTS, SOCRATA_API_LINKS
 from .socrata_catalog_api import (
@@ -28,6 +32,7 @@ CONTRACTS = (
     *CRIME_CHICAGO_RESOURCE_CONTRACTS,
     *SCHOOL_URBAN_API_CONTRACTS,
     *BROADBAND_FCC_RESOURCE_CONTRACTS,
+    *SCHOOL_TIGER_ARCGIS_CONTRACTS,
 )
 LINKS = (
     *CENSUS_ACS_LINKS,
@@ -37,6 +42,7 @@ LINKS = (
     *CRIME_CHICAGO_RESOURCE_LINKS,
     *SCHOOL_URBAN_API_LINKS,
     *BROADBAND_FCC_RESOURCE_LINKS,
+    *SCHOOL_TIGER_ARCGIS_LINKS,
 )
 ROLES = (
     BusinessRole(
@@ -49,6 +55,7 @@ ROLES = (
             "crime_chicago-resource",
             "school_urban-api",
             "broadband_fcc-resource",
+            "school_tiger-arcgis",
         ),
     ),
 )

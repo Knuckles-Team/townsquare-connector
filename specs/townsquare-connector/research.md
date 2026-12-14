@@ -4,17 +4,17 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 ## Grounding
 
-- Entry point: `townsquare_connector/__init__.py:22` declares the SDK `Connector` over the brief's clients, one prefix per upstream.
+- Entry point: `townsquare_connector/__init__.py:24` declares the SDK `Connector` over the brief's clients, one prefix per upstream.
 - Caller: each served tool calls `townsquare_connector/api_client.py:67` (the brief's operations).
 - Guard: `townsquare_connector/api_client.py:61` refuses an empty id before any request.
-- Client: `townsquare_connector/auth.py:18` builds the SDK-governed HTTP client of each upstream.
+- Client: `townsquare_connector/auth.py:19` builds the SDK-governed HTTP client of each upstream.
 - Contract: `townsquare_connector/connector_contracts.py:9` re-exports the served tuples; the declarations live one module per resource in `townsquare_connector/contracts/`, each step declaring the refusals its call can produce.
 - Source declaration: `townsquare_connector/connector_sources.py:7` holds the declared sources.
 - Ontology: `townsquare_connector/ontology/townsquare.ttl:10` declares the record classes with their catalog parents and the join properties.
-- Tests: `tests/test_api_client.py:132` binds row `CONN-TOWNSQUARE-CONNECTOR-R001`.
+- Tests: `tests/test_api_client.py:154` binds row `CONN-TOWNSQUARE-CONNECTOR-R001`.
 - Existing rows: `CONN-TOWNSQUARE-CONNECTOR-R001`, `CONN-TOWNSQUARE-CONNECTOR-R002`, `CONN-TOWNSQUARE-CONNECTOR-R003` in [requirements.md](requirements.md).
-- Test of the guard: `tests/test_api_client.py:238` binds row `CONN-TOWNSQUARE-CONNECTOR-R002`.
-- Refusals: `tests/test_api_client.py:183` binds row `CONN-TOWNSQUARE-CONNECTOR-R002` over every contract step.
+- Test of the guard: `tests/test_api_client.py:270` binds row `CONN-TOWNSQUARE-CONNECTOR-R002`.
+- Refusals: `tests/test_api_client.py:205` binds row `CONN-TOWNSQUARE-CONNECTOR-R002` over every contract step.
 - Join test: `tests/test_ontology.py:29` binds row `CONN-TOWNSQUARE-CONNECTOR-R003`.
 - Cross-repo row: `SCION-CONNECTOR-CONTROL-R019.1` (the SDK components the connector builds on).
 
@@ -59,6 +59,12 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 - Author: the scaffold, from the sample operations; the authoring agent replaces this line with its own name
 - Reviewer: pending. A different agent must run `spec-red-team`, replace this line with its own name and close every finding it records; the scaffold never claims a review happened
+
+## Surface verification of R004, R005 and R006
+
+- R004 incidents: served over one city's keyless open-data portal. `crime_agency_summary` stays refused: the national agency summary API answers HTTP 403 with `API_KEY_MISSING` without a registered key, so the call refuses `UPSTREAM_UNAVAILABLE`.
+- R005 districts: boundaries from the national map service (dotted id `attributes.GEOID`) and performance from the public education data portal are both served.
+- R006 availability: served over the regulator's legacy fixed-broadband deployment dataset on its open-data portal (a past reporting vintage, by census block). `broadband_service_areas` stays refused: the current national broadband map API answers HTTP 401 Unauthorized (`listAsOfDates`) and its published-filing path answers HTTP 403, so the call refuses `UPSTREAM_UNAVAILABLE`.
 
 ## Surface verification and open parts of R004, R005 and R006
 

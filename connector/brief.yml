@@ -216,6 +216,58 @@ upstreams:
       maxadup: maxadup
       blockcode: blockcode
       stateabbr: stateabbr
+- prefix: school_tiger
+  auth: none
+  base_url_env: TOWNSQUARE_TIGERWEB_BASE_URL
+  record:
+    class: SchoolDistrict
+    parent: Region
+  operations:
+  - name: school_districts
+    method: GET
+    path: /arcgis/rest/services/TIGERweb/School/MapServer/0/query
+    summary: Unified school district boundaries for a state (district code, name, state, land area), attributes
+      and optional geometry.
+    query:
+    - where?:string
+    - returnGeometry?:boolean
+    - resultOffset?:integer
+    - resultRecordCount?:integer
+    fixed:
+      outFields: '*'
+      f: json
+    guards:
+    - arg: result_record_count
+      min: 1
+      max: 2000
+    response:
+      type: object
+      properties:
+        features:
+          type: array
+          items:
+            type: object
+            properties:
+              attributes:
+                type: object
+                properties:
+                  GEOID:
+                    type: string
+                  NAME:
+                    type: string
+                  STATE:
+                    type: string
+                  AREALAND:
+                    type: integer
+  sources:
+  - list_operation: school_districts
+    id_field: leaid
+    records_path: features
+    fields:
+      leaid: attributes.GEOID
+      lea_name: attributes.NAME
+      state_fips: attributes.STATE
+      land_area: attributes.AREALAND
 joins:
 - question: Which townsquare communities and census geographies fall inside the flood hazard zones and
     storm tracks that breakwater maps?

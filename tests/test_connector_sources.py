@@ -5,9 +5,7 @@ opens a socket.
 """
 
 import pytest
-from scion_sdk.ingest.source_metadata import META_KEY
-
-from townsquare_connector.connector_sources import SOURCES
+from scion_sdk.ingest.live_declaration import load_declaration
 
 INCIDENTS = [
     {
@@ -46,26 +44,28 @@ BROADBAND = [
 ]
 
 
-def _declared(source_id):
-    entries = [entry for meta in SOURCES for entry in meta[META_KEY]]
-    return next(entry for entry in entries if entry["source_id"] == source_id)
+DECLARATION = load_declaration("townsquare_connector")
+
+
+def _dig(value, path):
+    for part in path.split("."):
+        value = value[part]
+    return value
 
 
 def _records(source_id, page):
-    """One declared record per row: the id from the declared id field, every mapped field read."""
-    spec = _declared(source_id)
-    rows = page[spec["records_path"]] if spec.get("records_path") else page
+    """The records a source declares for a page: the id by its own id path, the fields by the source's own map."""
+    spec = DECLARATION.source(source_id)
+    fields = DECLARATION.mapping_for(spec).fields
+    rows = _dig(page, spec.records_path) if spec.records_path else page
     out = []
     for row in rows:
-        identifier = row.get(spec["id_field"])
+        identifier = _dig(row, spec.id_field)
         assert identifier, (
-            f"{source_id}: the declared id field {spec['id_field']!r} is absent from the row"
+            f"{source_id}: the declared id path {spec.id_field!r} reads nothing"
         )
         out.append(
-            (
-                str(identifier),
-                {name: row[path] for name, path in spec["mapping"]["fields"].items()},
-            )
+            (str(identifier), {name: _dig(row, path) for name, path in fields.items()})
         )
     return spec, out
 
@@ -74,7 +74,7 @@ def _records(source_id, page):
 @pytest.mark.spec("CONN-TOWNSQUARE-CONNECTOR-R004")
 def test_incident_source_maps_place_and_time():
     spec, rows = _records("crime_chicago_crime_incident", INCIDENTS)
-    assert spec["record_type"] == "CrimeIncident"
+    assert spec.record_type == "CrimeIncident"
     ((identifier, record),) = rows
     assert identifier == "14410693"
     assert record["date"].startswith("2026-12-06")
@@ -89,8 +89,8 @@ def test_incident_source_maps_place_and_time():
 @pytest.mark.spec("CONN-TOWNSQUARE-CONNECTOR-R005")
 def test_school_district_source_maps_performance_records():
     spec, rows = _records("school_urban_school_district", DISTRICT_PAGE)
-    assert spec["record_type"] == "SchoolDistrict"
-    assert spec["records_path"] == "results"
+    assert spec.record_type == "SchoolDistrict"
+    assert spec.records_path == "results"
     ((identifier, record),) = rows
     assert identifier == "1700001"
     assert record["math_test_pct_prof_midpt"] == 44.5
@@ -101,7 +101,7 @@ def test_school_district_source_maps_performance_records():
 @pytest.mark.spec("CONN-TOWNSQUARE-CONNECTOR-R006")
 def test_broadband_source_maps_provider_technology_and_speed_tier():
     spec, rows = _records("broadband_fcc_broadband_service_area", BROADBAND)
-    assert spec["record_type"] == "BroadbandServiceArea"
+    assert spec.record_type == "BroadbandServiceArea"
     ((identifier, record),) = rows
     assert identifier == "59394258"
     assert record["providername"] == "HNS License Sub, LLC"
@@ -110,3 +110,29 @@ def test_broadband_source_maps_provider_technology_and_speed_tier():
         "25",
         "3",
     )
+
+
+BOUNDARY_PAGE = {
+    "features": [
+        {
+            "attributes": {
+                "GEOID": "1720380",
+                "NAME": "Jasper County Community Unit School District 1",
+                "STATE": "17",
+                "AREALAND": 1166846322,
+            }
+        }
+    ]
+}
+
+
+# spec: CONN-TOWNSQUARE-CONNECTOR-R005
+@pytest.mark.spec("CONN-TOWNSQUARE-CONNECTOR-R005")
+def test_school_boundary_source_reads_its_id_from_the_dotted_path():
+    spec, rows = _records("school_tiger_school_district", BOUNDARY_PAGE)
+    assert spec.record_type == "SchoolDistrict"
+    assert spec.id_field == "attributes.GEOID"
+    ((identifier, record),) = rows
+    assert identifier == "1720380"
+    assert record["lea_name"].startswith("Jasper County")
+    assert record["state_fips"] == "17"

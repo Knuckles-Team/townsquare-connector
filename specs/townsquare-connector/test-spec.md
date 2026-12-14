@@ -27,5 +27,5 @@ this repository copies none of them.
 ## Row test entries
 
 - `CONN-TOWNSQUARE-CONNECTOR-R004`: `tests/test_connector_sources.py::test_incident_source_maps_place_and_time` passes: a recorded incident page maps to records with id, time, block and coordinates. `crime_agency_summary` is open and unbound.
-- `CONN-TOWNSQUARE-CONNECTOR-R005`: `tests/test_connector_sources.py::test_school_district_source_maps_performance_records` passes: a recorded performance page maps to records with district code, name, year and proficiency. The boundaries are open and unbound.
+- `CONN-TOWNSQUARE-CONNECTOR-R005`: `tests/test_connector_sources.py::test_school_district_source_maps_performance_records` and `tests/test_connector_sources.py::test_school_boundary_source_reads_its_id_from_the_dotted_path` pass: recorded pages map to records.
 - `CONN-TOWNSQUARE-CONNECTOR-R006`: `tests/test_connector_sources.py::test_broadband_source_maps_provider_technology_and_speed_tier` passes: a recorded availability page maps to records with provider, technology code and speed tier. `broadband_service_areas` is open and unbound.

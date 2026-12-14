@@ -14,6 +14,7 @@ The records below are the types this connector adds. The row that defines each t
   - Source `crime_chicago_crime_incident` read by `crime_chicago_crime_incidents`; the id is `id`; fields: `id` from `id`, `case_number` from `case_number`, `date` from `date`, `block` from `block`, `primary_type` from `primary_type`, `latitude` from `latitude`, `longitude` from `longitude`.
 - `SchoolDistrict` (School District) rolls up onto `core:Region`, `core:Concept`.
   - Source `school_urban_school_district` read by `school_urban_school_district_performance`; the id is `leaid`; fields: `leaid` from `leaid`, `lea_name` from `lea_name`, `fips` from `fips`, `year` from `year`, `math_test_pct_prof_midpt` from `math_test_pct_prof_midpt`, `read_test_pct_prof_midpt` from `read_test_pct_prof_midpt`.
+  - Source `school_tiger_school_district` read by `school_tiger_school_districts`; the id is `attributes.GEOID`; fields: `leaid` from `attributes.GEOID`, `lea_name` from `attributes.NAME`, `state_fips` from `attributes.STATE`, `land_area` from `attributes.AREALAND`.
 - `BroadbandServiceArea` (Broadband Service Area) rolls up onto `core:Region`, `core:Concept`.
   - Source `broadband_fcc_broadband_service_area` read by `broadband_fcc_broadband_availability`; the id is `logrecno`; fields: `logrecno` from `logrecno`, `providername` from `providername`, `techcode` from `techcode`, `maxaddown` from `maxaddown`, `maxadup` from `maxadup`, `blockcode` from `blockcode`, `stateabbr` from `stateabbr`.
 

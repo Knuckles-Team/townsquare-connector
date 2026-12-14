@@ -45,4 +45,11 @@ LOCATIONS = (
         "broadband_fcc_broadband_availability",
         federation_key="id",
     ),
+    DataLocation(
+        "school_tiger_school_district",
+        ("SchoolDistrict",),
+        "TOWNSQUARE_TIGERWEB_BASE_URL",
+        "school_tiger_school_districts",
+        federation_key="id",
+    ),
 )

@@ -6,6 +6,7 @@ from .api_client import (
     BroadbandFccApi,
     CensusApi,
     CrimeChicagoApi,
+    SchoolTigerApi,
     SchoolUrbanApi,
     SocrataApi,
     SocrataCatalogApi,
@@ -57,6 +58,13 @@ _broadband_fcc_http = client_factory(
     delegation=True,
 )
 
+_school_tiger_http = client_factory(
+    url_env="TOWNSQUARE_TIGERWEB_BASE_URL",
+    auth=NoAuth(),
+    tls="school_tiger",
+    delegation=True,
+)
+
 
 def get_census_client() -> CensusApi:
     """Return the census client over the SDK-governed HTTP client."""
@@ -86,3 +94,8 @@ def get_school_urban_client() -> SchoolUrbanApi:
 def get_broadband_fcc_client() -> BroadbandFccApi:
     """Return the broadband_fcc client over the SDK-governed HTTP client."""
     return BroadbandFccApi(_broadband_fcc_http())
+
+
+def get_school_tiger_client() -> SchoolTigerApi:
+    """Return the school_tiger client over the SDK-governed HTTP client."""
+    return SchoolTigerApi(_school_tiger_http())

@@ -29,3 +29,6 @@ Read before you change. Ask for approval before any write; delete only after the
 
 ## Broadband Fcc
 - `broadband_fcc_broadband_availability`: read. Fixed broadband availability by census block with provider, technology code and maximum speed tier.
+
+## School Tiger
+- `school_tiger_school_districts`: read. Unified school district boundaries for a state (district code, name, state, land area), attributes and optional geometry.

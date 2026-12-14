@@ -77,4 +77,18 @@ SOURCES = (
             "stateabbr": "stateabbr",
         },
     ),
+    source_meta(
+        tool="school_tiger_school_districts",
+        source_id="school_tiger_school_district",
+        record_type="SchoolDistrict",
+        id_field="attributes.GEOID",
+        ontology_class="SchoolDistrict",
+        fields={
+            "leaid": "attributes.GEOID",
+            "lea_name": "attributes.NAME",
+            "state_fips": "attributes.STATE",
+            "land_area": "attributes.AREALAND",
+        },
+        records_path="features",
+    ),
 )

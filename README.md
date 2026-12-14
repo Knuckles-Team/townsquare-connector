@@ -25,6 +25,7 @@ The SDK serves one tool per operation, named `<prefix>_<method>`, one prefix per
 | `crime_chicago_crime_incidents` | Recorded crime incidents of one city with block, coordinates and time; filter a date range with the where parameter |
 | `school_urban_school_district_performance` | District assessment proficiency for one school year and grade, optionally for one state |
 | `broadband_fcc_broadband_availability` | Fixed broadband availability by census block with provider, technology code and maximum speed tier |
+| `school_tiger_school_districts` | Unified school district boundaries for a state (district code, name, state, land area), attributes and optional geometry |
 
 ## Data sources
 
@@ -38,6 +39,7 @@ Declared in `townsquare_connector/connector_sources.py` and served as `connector
 | `crime_chicago_crime_incident` | `crime_chicago_crime_incidents` | `CrimeIncident` |
 | `school_urban_school_district` | `school_urban_school_district_performance` | `SchoolDistrict` |
 | `broadband_fcc_broadband_service_area` | `broadband_fcc_broadband_availability` | `BroadbandServiceArea` |
+| `school_tiger_school_district` | `school_tiger_school_districts` | `SchoolDistrict` |
 
 ## Installation
 
@@ -58,6 +60,7 @@ For HTTP, `townsquare-connector --transport streamable-http --host 0.0.0.0 --por
 | `TOWNSQUARE_CHICAGO_BASE_URL` | Endpoint | The crime_chicago API base URL. |
 | `TOWNSQUARE_URBAN_BASE_URL` | Endpoint | The school_urban API base URL. |
 | `TOWNSQUARE_FCC_BASE_URL` | Endpoint | The broadband_fcc API base URL. |
+| `TOWNSQUARE_TIGERWEB_BASE_URL` | Endpoint | The school_tiger API base URL. |
 
 Transport, auth, TLS profile, retries and credential rotation are SDK components; see the scion-sdk documentation for the inherited `SCION_*` and `MCP_*` variables.
 

@@ -219,3 +219,34 @@ class BroadbandFccApi:
                 {"$limit": limit, "$offset": offset, "$where": where, "$order": order}
             ),
         )
+
+
+class SchoolTigerApi:
+    """One method per Townsquare School Tiger API operation."""
+
+    def __init__(self, http: Any) -> None:
+        self._http = http
+
+    def school_districts(
+        self,
+        where: str | None = None,
+        return_geometry: bool | None = None,
+        result_offset: int | None = None,
+        result_record_count: int | None = None,
+    ) -> dict[str, Any]:
+        """GET /arcgis/rest/services/TIGERweb/School/MapServer/0/query: Unified school district boundaries for a state (district code, name, state, land area), attributes and optional geometry."""
+        _require_range(result_record_count, "result_record_count", 1, 2000)
+        return _send(
+            self._http.get,
+            "/arcgis/rest/services/TIGERweb/School/MapServer/0/query",
+            params=_compact(
+                {
+                    "f": "json",
+                    "outFields": "*",
+                    "where": where,
+                    "returnGeometry": return_geometry,
+                    "resultOffset": result_offset,
+                    "resultRecordCount": result_record_count,
+                }
+            ),
+        )

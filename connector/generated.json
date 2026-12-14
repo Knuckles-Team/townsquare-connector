@@ -35,6 +35,7 @@
   "townsquare_connector/contracts/broadband_fcc_resource.py",
   "townsquare_connector/contracts/census_acs.py",
   "townsquare_connector/contracts/crime_chicago_resource.py",
+  "townsquare_connector/contracts/school_tiger_arcgis.py",
   "townsquare_connector/contracts/school_urban_api.py",
   "townsquare_connector/contracts/socrata_api.py",
   "townsquare_connector/contracts/socrata_catalog_api.py",

@@ -10,6 +10,7 @@ from townsquare_connector.api_client import (
     BroadbandFccApi,
     CensusApi,
     CrimeChicagoApi,
+    SchoolTigerApi,
     SchoolUrbanApi,
     SocrataApi,
     SocrataCatalogApi,
@@ -107,6 +108,27 @@ OPERATIONS = (
         {"$limit": "1", "$offset": "1", "$where": "x", "$order": "x"},
         None,
     ),
+    (
+        SchoolTigerApi,
+        "school_districts",
+        "get",
+        "/arcgis/rest/services/TIGERweb/School/MapServer/0/query",
+        {
+            "where": "x",
+            "return_geometry": True,
+            "result_offset": 1,
+            "result_record_count": 1,
+        },
+        {
+            "where": "x",
+            "returnGeometry": "true",
+            "resultOffset": "1",
+            "resultRecordCount": "1",
+            "f": "json",
+            "outFields": "*",
+        },
+        None,
+    ),
 )
 
 # (status, refusal code) an error reply maps to
@@ -192,6 +214,16 @@ BREACHES = (
         CrimeChicagoApi,
         "crime_incidents",
         {"limit": 50001, "offset": 1, "where": "x", "order": "x"},
+    ),
+    (
+        SchoolTigerApi,
+        "school_districts",
+        {
+            "where": "x",
+            "return_geometry": True,
+            "result_offset": 1,
+            "result_record_count": 2001,
+        },
     ),
 )
 

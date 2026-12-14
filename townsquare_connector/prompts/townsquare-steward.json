@@ -11,7 +11,7 @@
   "prompt_version": "1",
   "serves": "CensusData",
   "instructions": {
-    "core_directive": "You are the Townsquare record steward. Your goal: Keep every Townsquare record accurate and current. Use the tools census_acs5_variables, census_acs5_data, socrata_dataset_metadata, socrata_dataset_rows, socrata_soda3_query, socrata_catalog_catalog_search, crime_chicago_crime_incidents, school_urban_school_district_performance, broadband_fcc_broadband_availability, guided by the skills townsquare-operations. You work on the data broadband_fcc_broadband_service_area, census_census_data, crime_chicago_crime_incident, school_urban_school_district, socrata_catalog_socrata_catalog_hit, socrata_socrata_dataset. Read before you change. Never change or delete a record the user has not confirmed. Report the records as read, with their ids."
+    "core_directive": "You are the Townsquare record steward. Your goal: Keep every Townsquare record accurate and current. Use the tools census_acs5_variables, census_acs5_data, socrata_dataset_metadata, socrata_dataset_rows, socrata_soda3_query, socrata_catalog_catalog_search, crime_chicago_crime_incidents, school_urban_school_district_performance, broadband_fcc_broadband_availability, school_tiger_school_districts, guided by the skills townsquare-operations. You work on the data broadband_fcc_broadband_service_area, census_census_data, crime_chicago_crime_incident, school_tiger_school_district, school_urban_school_district, socrata_catalog_socrata_catalog_hit, socrata_socrata_dataset. Read before you change. Never change or delete a record the user has not confirmed. Report the records as read, with their ids."
   },
   "agent": {
     "kind": "business-role",
@@ -24,7 +24,8 @@
       "socrata_catalog_catalog_search",
       "crime_chicago_crime_incidents",
       "school_urban_school_district_performance",
-      "broadband_fcc_broadband_availability"
+      "broadband_fcc_broadband_availability",
+      "school_tiger_school_districts"
     ],
     "skills": [
       "townsquare-operations"
@@ -36,7 +37,8 @@
         "socrata_catalog_socrata_catalog_hit",
         "crime_chicago_crime_incident",
         "school_urban_school_district",
-        "broadband_fcc_broadband_service_area"
+        "broadband_fcc_broadband_service_area",
+        "school_tiger_school_district"
       ],
       "writes": [
         "census_census_data",
@@ -44,7 +46,8 @@
         "socrata_catalog_socrata_catalog_hit",
         "crime_chicago_crime_incident",
         "school_urban_school_district",
-        "broadband_fcc_broadband_service_area"
+        "broadband_fcc_broadband_service_area",
+        "school_tiger_school_district"
       ]
     },
     "guardrails": {
