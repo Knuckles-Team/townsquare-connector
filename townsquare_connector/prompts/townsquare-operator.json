@@ -11,7 +11,7 @@
   "prompt_version": "1",
   "serves": "CensusData",
   "instructions": {
-    "core_directive": "You are the Townsquare operator. Your goal: Use the Townsquare tools safely. Use the tools census_acs5_variables, census_acs5_data, socrata_dataset_metadata, socrata_dataset_rows, socrata_soda3_query, socrata_catalog_catalog_search, guided by the skills townsquare-operations. You work on the data census_census_data, socrata_catalog_socrata_catalog_hit, socrata_socrata_dataset. Read before you change. Never change or delete a record the user has not confirmed. Report the records as read, with their ids."
+    "core_directive": "You are the Townsquare operator. Your goal: Use the Townsquare tools safely. Use the tools census_acs5_variables, census_acs5_data, socrata_dataset_metadata, socrata_dataset_rows, socrata_soda3_query, socrata_catalog_catalog_search, crime_chicago_crime_incidents, school_urban_school_district_performance, broadband_fcc_broadband_availability, guided by the skills townsquare-operations. You work on the data broadband_fcc_broadband_service_area, census_census_data, crime_chicago_crime_incident, school_urban_school_district, socrata_catalog_socrata_catalog_hit, socrata_socrata_dataset. Read before you change. Never change or delete a record the user has not confirmed. Report the records as read, with their ids."
   },
   "agent": {
     "kind": "operator",
@@ -21,7 +21,10 @@
       "socrata_dataset_metadata",
       "socrata_dataset_rows",
       "socrata_soda3_query",
-      "socrata_catalog_catalog_search"
+      "socrata_catalog_catalog_search",
+      "crime_chicago_crime_incidents",
+      "school_urban_school_district_performance",
+      "broadband_fcc_broadband_availability"
     ],
     "skills": [
       "townsquare-operations"
@@ -30,12 +33,18 @@
       "reads": [
         "census_census_data",
         "socrata_socrata_dataset",
-        "socrata_catalog_socrata_catalog_hit"
+        "socrata_catalog_socrata_catalog_hit",
+        "crime_chicago_crime_incident",
+        "school_urban_school_district",
+        "broadband_fcc_broadband_service_area"
       ],
       "writes": [
         "census_census_data",
         "socrata_socrata_dataset",
-        "socrata_catalog_socrata_catalog_hit"
+        "socrata_catalog_socrata_catalog_hit",
+        "crime_chicago_crime_incident",
+        "school_urban_school_district",
+        "broadband_fcc_broadband_service_area"
       ]
     },
     "guardrails": {

@@ -4,25 +4,25 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 ## Grounding
 
-- Entry point: `townsquare_connector/__init__.py:8` declares the SDK `Connector` over the brief's clients, one prefix per upstream.
-- Caller: each served tool calls `townsquare_connector/api_client.py:51` (the brief's operations).
-- Guard: `townsquare_connector/api_client.py:45` refuses an empty id before any request.
-- Client: `townsquare_connector/auth.py:11` builds the SDK-governed HTTP client of each upstream.
+- Entry point: `townsquare_connector/__init__.py:22` declares the SDK `Connector` over the brief's clients, one prefix per upstream.
+- Caller: each served tool calls `townsquare_connector/api_client.py:67` (the brief's operations).
+- Guard: `townsquare_connector/api_client.py:61` refuses an empty id before any request.
+- Client: `townsquare_connector/auth.py:18` builds the SDK-governed HTTP client of each upstream.
 - Contract: `townsquare_connector/connector_contracts.py:9` re-exports the served tuples; the declarations live one module per resource in `townsquare_connector/contracts/`, each step declaring the refusals its call can produce.
 - Source declaration: `townsquare_connector/connector_sources.py:7` holds the declared sources.
 - Ontology: `townsquare_connector/ontology/townsquare.ttl:10` declares the record classes with their catalog parents and the join properties.
-- Tests: `tests/test_api_client.py:98` binds row `CONN-TOWNSQUARE-CONNECTOR-R001`.
+- Tests: `tests/test_api_client.py:132` binds row `CONN-TOWNSQUARE-CONNECTOR-R001`.
 - Existing rows: `CONN-TOWNSQUARE-CONNECTOR-R001`, `CONN-TOWNSQUARE-CONNECTOR-R002`, `CONN-TOWNSQUARE-CONNECTOR-R003` in [requirements.md](requirements.md).
-- Test of the guard: `tests/test_api_client.py:172` binds row `CONN-TOWNSQUARE-CONNECTOR-R002`.
-- Refusals: `tests/test_api_client.py:149` binds row `CONN-TOWNSQUARE-CONNECTOR-R002` over every contract step.
-- Join test: `tests/test_ontology.py:26` binds row `CONN-TOWNSQUARE-CONNECTOR-R003`.
+- Test of the guard: `tests/test_api_client.py:238` binds row `CONN-TOWNSQUARE-CONNECTOR-R002`.
+- Refusals: `tests/test_api_client.py:183` binds row `CONN-TOWNSQUARE-CONNECTOR-R002` over every contract step.
+- Join test: `tests/test_ontology.py:29` binds row `CONN-TOWNSQUARE-CONNECTOR-R003`.
 - Cross-repo row: `SCION-CONNECTOR-CONTROL-R019.1` (the SDK components the connector builds on).
 
 ## Assumptions
 
 - A-1: The upstreams, their auth and their operations come from the connector brief. Status: decided D-1. Decision: the SDK client factory owns transport, authentication and TLS of each upstream.
 - A-2: The operations are the brief's real ones. Status: decided D-2. Decision: extend the operations and the rows in the same change.
-- A-3: An empty id is the one input the connector guards. Status: resolved-by-fact `townsquare_connector/api_client.py:45`. Decision: guard that one input and let the provider refuse the rest.
+- A-3: An empty id is the one input the connector guards. Status: resolved-by-fact `townsquare_connector/api_client.py:61`. Decision: guard that one input and let the provider refuse the rest.
 
 ## Gap sweep
 
@@ -59,3 +59,9 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 - Author: the scaffold, from the sample operations; the authoring agent replaces this line with its own name
 - Reviewer: pending. A different agent must run `spec-red-team`, replace this line with its own name and close every finding it records; the scaffold never claims a review happened
+
+## Surface verification and open parts of R004, R005 and R006
+
+- R004 incidents: delivered over one city's keyless open-data portal (incident id, time, block and coordinates). There is no national keyless incident API. `crime_agency_summary` stays open: the national agency summary API answers `API_KEY_MISSING` (403) without a registered key, so the surface is unavailable to a keyless connector and the row's `UPSTREAM_UNAVAILABLE` refusal applies.
+- R005 performance: delivered over the public education data portal (district proficiency by school year and grade, keyed by the 7-digit district code). `school_districts` boundaries stay open: the national map service serves boundary polygons (verified), but the record id sits at `attributes.GEOID` and a typed source reads its id by a flat key, so a boundary source cannot declare a usable id. This is a builder gap (`id_field` accepts no dotted path); the row stays open until it closes.
+- R006 availability: delivered over the regulator's legacy fixed-broadband deployment dataset on its open-data portal (provider, technology code, speed tier by census block). That dataset is a past reporting vintage, not the current national map. `broadband_service_areas` stays open: the current national broadband map API answers 401 Unauthorized without credentials and its web path answers 403, so the surface is unavailable and the row's refusal applies.

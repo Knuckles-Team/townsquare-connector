@@ -20,3 +20,12 @@ Read before you change. Ask for approval before any write; delete only after the
 
 ## Socrata Catalog
 - `socrata_catalog_catalog_search`: read. Search the national Socrata open-data catalog for community datasets.
+
+## Crime Chicago
+- `crime_chicago_crime_incidents`: read. Recorded crime incidents of one city with block, coordinates and time; filter a date range with the where parameter.
+
+## School Urban
+- `school_urban_school_district_performance`: read. District assessment proficiency for one school year and grade, optionally for one state.
+
+## Broadband Fcc
+- `broadband_fcc_broadband_availability`: read. Fixed broadband availability by census block with provider, technology code and maximum speed tier.

@@ -71,6 +71,151 @@ upstreams:
     - q?:string
     - limit?:integer
     - cursor?:string
+- prefix: crime_chicago
+  auth: none
+  base_url_env: TOWNSQUARE_CHICAGO_BASE_URL
+  record:
+    class: CrimeIncident
+    parent: Event
+  operations:
+  - name: crime_incidents
+    method: GET
+    path: /resource/ijzp-q8t2.json
+    summary: Recorded crime incidents of one city with block, coordinates and time; filter a date range
+      with the where parameter.
+    query:
+    - $limit?:integer
+    - $offset?:integer
+    - $where?:string
+    - $order?:string
+    guards:
+    - arg: limit
+      min: 1
+      max: 50000
+    response:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+          case_number:
+            type: string
+          date:
+            type: string
+          block:
+            type: string
+          primary_type:
+            type: string
+          latitude:
+            type: string
+          longitude:
+            type: string
+  sources:
+  - list_operation: crime_incidents
+    id_field: id
+    fields:
+      id: id
+      case_number: case_number
+      date: date
+      block: block
+      primary_type: primary_type
+      latitude: latitude
+      longitude: longitude
+- prefix: school_urban
+  auth: none
+  base_url_env: TOWNSQUARE_URBAN_BASE_URL
+  record:
+    class: SchoolDistrict
+    parent: Region
+  operations:
+  - name: school_district_performance
+    method: GET
+    path: /api/v1/school-districts/edfacts/assessments/{year}/{grade}/
+    summary: District assessment proficiency for one school year and grade, optionally for one state.
+    query:
+    - fips?:integer
+    - page?:integer
+    response:
+      type: object
+      properties:
+        count:
+          type: integer
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              leaid:
+                type: string
+              lea_name:
+                type: string
+              fips:
+                type: integer
+              year:
+                type: integer
+              math_test_pct_prof_midpt:
+                type: number
+              read_test_pct_prof_midpt:
+                type: number
+  sources:
+  - list_operation: school_district_performance
+    id_field: leaid
+    records_path: results
+    fields:
+      leaid: leaid
+      lea_name: lea_name
+      fips: fips
+      year: year
+      math_test_pct_prof_midpt: math_test_pct_prof_midpt
+      read_test_pct_prof_midpt: read_test_pct_prof_midpt
+- prefix: broadband_fcc
+  auth: none
+  base_url_env: TOWNSQUARE_FCC_BASE_URL
+  record:
+    class: BroadbandServiceArea
+    parent: Region
+  operations:
+  - name: broadband_availability
+    method: GET
+    path: /resource/hicn-aujz.json
+    summary: Fixed broadband availability by census block with provider, technology code and maximum speed
+      tier.
+    query:
+    - $limit?:integer
+    - $offset?:integer
+    - $where?:string
+    - $order?:string
+    response:
+      type: array
+      items:
+        type: object
+        properties:
+          logrecno:
+            type: string
+          providername:
+            type: string
+          techcode:
+            type: string
+          maxaddown:
+            type: string
+          maxadup:
+            type: string
+          blockcode:
+            type: string
+          stateabbr:
+            type: string
+  sources:
+  - list_operation: broadband_availability
+    id_field: logrecno
+    fields:
+      logrecno: logrecno
+      providername: providername
+      techcode: techcode
+      maxaddown: maxaddown
+      maxadup: maxadup
+      blockcode: blockcode
+      stateabbr: stateabbr
 joins:
 - question: Which townsquare communities and census geographies fall inside the flood hazard zones and
     storm tracks that breakwater maps?
@@ -127,3 +272,37 @@ joins:
     range: Region
   shacl: every settlement geography names its region
   uql: SELECT ?c ?r WHERE { ?c a ts:CensusData ; ts:settlementRegion ?r }
+- question: Which townsquare crime incidents fall on the parcels and permit addresses that deedline holds?
+  connectors:
+  - deedline-connector
+  keys: incident block address and coordinates to parcel and permit addresses
+  owl: CrimeIncident incidentRegion core:Region
+  properties:
+  - name: incidentRegion
+    domain: CrimeIncident
+    range: Region
+  shacl: every incident names its place and time
+  uql: SELECT ?i ?r WHERE { ?i a ts:CrimeIncident ; ts:incidentRegion ?r }
+- question: Which townsquare school districts resolve to the place identities that concordance catalogs?
+  connectors:
+  - concordance-connector
+  keys: district id and state code to place identities
+  owl: SchoolDistrict districtIdentity core:GeopoliticalEntity
+  properties:
+  - name: districtIdentity
+    domain: SchoolDistrict
+    range: GeopoliticalEntity
+  shacl: every school district record names its state
+  uql: SELECT ?d ?g WHERE { ?d a ts:SchoolDistrict ; ts:districtIdentity ?g }
+- question: Which townsquare broadband service areas cover the census blocks of the parcels that deedline
+    holds?
+  connectors:
+  - deedline-connector
+  keys: census block code to parcel geography
+  owl: BroadbandServiceArea serviceAreaRegion core:Region
+  properties:
+  - name: serviceAreaRegion
+    domain: BroadbandServiceArea
+    range: Region
+  shacl: every broadband record names its census block and provider
+  uql: SELECT ?b ?r WHERE { ?b a ts:BroadbandServiceArea ; ts:serviceAreaRegion ?r }

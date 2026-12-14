@@ -22,6 +22,21 @@
     rdfs:label "Socrata Catalog Hit" ;
     rdfs:comment "A socrata catalog hit record the connector serves." .
 
+:CrimeIncident a owl:Class ;
+    rdfs:subClassOf core:Event, core:Concept ;
+    rdfs:label "Crime Incident" ;
+    rdfs:comment "A crime incident record the connector serves." .
+
+:SchoolDistrict a owl:Class ;
+    rdfs:subClassOf core:Region, core:Concept ;
+    rdfs:label "School District" ;
+    rdfs:comment "A school district record the connector serves." .
+
+:BroadbandServiceArea a owl:Class ;
+    rdfs:subClassOf core:Region, core:Concept ;
+    rdfs:label "Broadband Service Area" ;
+    rdfs:comment "A broadband service area record the connector serves." .
+
 :communityGeography a owl:ObjectProperty ;
     rdfs:label "community geography" ;
     rdfs:comment "Links a census data to the region it joins on." ;
@@ -56,4 +71,22 @@
     rdfs:label "settlement region" ;
     rdfs:comment "Links a census data to the region it joins on." ;
     rdfs:domain :CensusData ;
+    rdfs:range core:Region .
+
+:incidentRegion a owl:ObjectProperty ;
+    rdfs:label "incident region" ;
+    rdfs:comment "Links a crime incident to the region it joins on." ;
+    rdfs:domain :CrimeIncident ;
+    rdfs:range core:Region .
+
+:districtIdentity a owl:ObjectProperty ;
+    rdfs:label "district identity" ;
+    rdfs:comment "Links a school district to the geopoliticalentity it joins on." ;
+    rdfs:domain :SchoolDistrict ;
+    rdfs:range core:GeopoliticalEntity .
+
+:serviceAreaRegion a owl:ObjectProperty ;
+    rdfs:label "service area region" ;
+    rdfs:comment "Links a broadband service area to the region it joins on." ;
+    rdfs:domain :BroadbandServiceArea ;
     rdfs:range core:Region .

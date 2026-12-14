@@ -6,7 +6,14 @@ import httpx
 import pytest
 from scion_sdk.exceptions import RefusalError
 
-from townsquare_connector.api_client import CensusApi, SocrataApi, SocrataCatalogApi
+from townsquare_connector.api_client import (
+    BroadbandFccApi,
+    CensusApi,
+    CrimeChicagoApi,
+    SchoolUrbanApi,
+    SocrataApi,
+    SocrataCatalogApi,
+)
 from townsquare_connector.connector_contracts import CONTRACTS
 
 BASE = "https://provider.invalid"
@@ -71,6 +78,33 @@ OPERATIONS = (
         "/api/catalog/v1",
         {"q": "x", "limit": 1, "cursor": "x"},
         {"q": "x", "limit": "1", "cursor": "x"},
+        None,
+    ),
+    (
+        CrimeChicagoApi,
+        "crime_incidents",
+        "get",
+        "/resource/ijzp-q8t2.json",
+        {"limit": 1, "offset": 1, "where": "x", "order": "x"},
+        {"$limit": "1", "$offset": "1", "$where": "x", "$order": "x"},
+        None,
+    ),
+    (
+        SchoolUrbanApi,
+        "school_district_performance",
+        "get",
+        "/api/v1/school-districts/edfacts/assessments/1/1/",
+        {"year": "1", "grade": "1", "fips": 1, "page": 1},
+        {"fips": "1", "page": "1"},
+        None,
+    ),
+    (
+        BroadbandFccApi,
+        "broadband_availability",
+        "get",
+        "/resource/hicn-aujz.json",
+        {"limit": 1, "offset": 1, "where": "x", "order": "x"},
+        {"$limit": "1", "$offset": "1", "$where": "x", "$order": "x"},
         None,
     ),
 )
@@ -152,6 +186,33 @@ def test_every_contract_step_declares_its_refusals():
             assert step.refusals, f"{contract.task}: {step.tool} declares no refusal"
 
 
+# (client class, method, arguments with one guarded argument out of bounds)
+BREACHES = (
+    (
+        CrimeChicagoApi,
+        "crime_incidents",
+        {"limit": 50001, "offset": 1, "where": "x", "order": "x"},
+    ),
+)
+
+
+# spec: CONN-TOWNSQUARE-CONNECTOR-R002
+@pytest.mark.spec("CONN-TOWNSQUARE-CONNECTOR-R002")
+@pytest.mark.parametrize("case", BREACHES)
+def test_a_guarded_argument_out_of_bounds_refuses_before_any_request(case):
+    client, name, args = case
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(200, json={"id": "1"})
+
+    with pytest.raises(RefusalError) as error:
+        getattr(client(_client(handler)), name)(**args)
+    assert error.value.reason == "INVALID_ARGUMENT"
+    assert calls == []
+
+
 # (client class, method, arguments with the path argument empty)
 GUARDED = (
     (CensusApi, "acs5_variables", {"year": ""}),
@@ -162,6 +223,11 @@ GUARDED = (
         SocrataApi,
         "soda3_query",
         {"dataset_id": "", "limit": 1, "offset": 1, "where": "x", "order": "x"},
+    ),
+    (
+        SchoolUrbanApi,
+        "school_district_performance",
+        {"year": "", "grade": "", "fips": 1, "page": 1},
     ),
 )
 

@@ -42,6 +42,22 @@ def _send(call: Any, *args: Any, **kwargs: Any) -> dict[str, Any]:
     return _result(response)
 
 
+def _require_range(
+    value: Any, name: str, minimum: float | None, maximum: float | None
+) -> None:
+    """Refuse a number outside its declared range before any request."""
+    if value is None:
+        return
+    if minimum is not None and value < minimum:
+        raise RefusalError(
+            "INVALID_ARGUMENT", f"the argument {name} is below its minimum {minimum}"
+        )
+    if maximum is not None and value > maximum:
+        raise RefusalError(
+            "INVALID_ARGUMENT", f"the argument {name} is above its maximum {maximum}"
+        )
+
+
 def _require_id(value: Any, name: str = "id") -> None:
     """Refuse an empty path argument with the code `connector_contracts.py` declares, before any request."""
     if value is None or value == "":
@@ -136,4 +152,70 @@ class SocrataCatalogApi:
             self._http.get,
             "/api/catalog/v1",
             params=_compact({"q": q, "limit": limit, "cursor": cursor}),
+        )
+
+
+class CrimeChicagoApi:
+    """One method per Townsquare Crime Chicago API operation."""
+
+    def __init__(self, http: Any) -> None:
+        self._http = http
+
+    def crime_incidents(
+        self,
+        limit: int | None = None,
+        offset: int | None = None,
+        where: str | None = None,
+        order: str | None = None,
+    ) -> dict[str, Any]:
+        """GET /resource/ijzp-q8t2.json: Recorded crime incidents of one city with block, coordinates and time; filter a date range with the where parameter."""
+        _require_range(limit, "limit", 1, 50000)
+        return _send(
+            self._http.get,
+            "/resource/ijzp-q8t2.json",
+            params=_compact(
+                {"$limit": limit, "$offset": offset, "$where": where, "$order": order}
+            ),
+        )
+
+
+class SchoolUrbanApi:
+    """One method per Townsquare School Urban API operation."""
+
+    def __init__(self, http: Any) -> None:
+        self._http = http
+
+    def school_district_performance(
+        self, year: str, grade: str, fips: int | None = None, page: int | None = None
+    ) -> dict[str, Any]:
+        """GET /api/v1/school-districts/edfacts/assessments/{year}/{grade}/: District assessment proficiency for one school year and grade, optionally for one state."""
+        _require_id(year, "year")
+        _require_id(grade, "grade")
+        return _send(
+            self._http.get,
+            f"/api/v1/school-districts/edfacts/assessments/{year}/{grade}/",
+            params=_compact({"fips": fips, "page": page}),
+        )
+
+
+class BroadbandFccApi:
+    """One method per Townsquare Broadband Fcc API operation."""
+
+    def __init__(self, http: Any) -> None:
+        self._http = http
+
+    def broadband_availability(
+        self,
+        limit: int | None = None,
+        offset: int | None = None,
+        where: str | None = None,
+        order: str | None = None,
+    ) -> dict[str, Any]:
+        """GET /resource/hicn-aujz.json: Fixed broadband availability by census block with provider, technology code and maximum speed tier."""
+        return _send(
+            self._http.get,
+            "/resource/hicn-aujz.json",
+            params=_compact(
+                {"$limit": limit, "$offset": offset, "$where": where, "$order": order}
+            ),
         )

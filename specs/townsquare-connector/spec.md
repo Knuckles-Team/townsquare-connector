@@ -95,3 +95,36 @@ The join properties the ontology declares for this question:
 The join properties the ontology declares for this question:
 
 - `:settlementRegion` joins `:CensusData` onto the declared core class `core:Region`.
+
+### CQ-5 Which townsquare crime incidents fall on the parcels and permit addresses that deedline holds?
+
+- Join keys: incident block address and coordinates to parcel and permit addresses
+- OWL: CrimeIncident incidentRegion core:Region
+- SHACL: every incident names its place and time
+- UQL: SELECT ?i ?r WHERE { ?i a ts:CrimeIncident ; ts:incidentRegion ?r }
+
+The join properties the ontology declares for this question:
+
+- `:incidentRegion` joins `:CrimeIncident` onto the declared core class `core:Region`.
+
+### CQ-6 Which townsquare school districts resolve to the place identities that concordance catalogs?
+
+- Join keys: district id and state code to place identities
+- OWL: SchoolDistrict districtIdentity core:GeopoliticalEntity
+- SHACL: every school district record names its state
+- UQL: SELECT ?d ?g WHERE { ?d a ts:SchoolDistrict ; ts:districtIdentity ?g }
+
+The join properties the ontology declares for this question:
+
+- `:districtIdentity` joins `:SchoolDistrict` onto the declared core class `core:GeopoliticalEntity`.
+
+### CQ-7 Which townsquare broadband service areas cover the census blocks of the parcels that deedline holds?
+
+- Join keys: census block code to parcel geography
+- OWL: BroadbandServiceArea serviceAreaRegion core:Region
+- SHACL: every broadband record names its census block and provider
+- UQL: SELECT ?b ?r WHERE { ?b a ts:BroadbandServiceArea ; ts:serviceAreaRegion ?r }
+
+The join properties the ontology declares for this question:
+
+- `:serviceAreaRegion` joins `:BroadbandServiceArea` onto the declared core class `core:Region`.

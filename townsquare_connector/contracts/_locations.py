@@ -24,4 +24,25 @@ LOCATIONS = (
         "socrata_catalog_catalog_search",
         federation_key="id",
     ),
+    DataLocation(
+        "crime_chicago_crime_incident",
+        ("CrimeIncident",),
+        "TOWNSQUARE_CHICAGO_BASE_URL",
+        "crime_chicago_crime_incidents",
+        federation_key="id",
+    ),
+    DataLocation(
+        "school_urban_school_district",
+        ("SchoolDistrict",),
+        "TOWNSQUARE_URBAN_BASE_URL",
+        "school_urban_school_district_performance",
+        federation_key="id",
+    ),
+    DataLocation(
+        "broadband_fcc_broadband_service_area",
+        ("BroadbandServiceArea",),
+        "TOWNSQUARE_FCC_BASE_URL",
+        "broadband_fcc_broadband_availability",
+        federation_key="id",
+    ),
 )

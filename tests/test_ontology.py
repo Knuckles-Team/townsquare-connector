@@ -18,6 +18,9 @@ JOINS = (
     ("placeIdentity", "GeopoliticalEntity"),
     ("catalogHitIdentity", "GeopoliticalEntity"),
     ("settlementRegion", "Region"),
+    ("incidentRegion", "Region"),
+    ("districtIdentity", "GeopoliticalEntity"),
+    ("serviceAreaRegion", "Region"),
 )
 
 
