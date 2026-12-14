@@ -1,0 +1,59 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/townsquare#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Townsquare classes. Every class extends the parents the declared catalog of the
+# pinned medulla release holds, through rdfs:subClassOf. The pack never imports
+# the parent ontology. The join properties carry the fleet joins the spec states.
+
+:CensusData a owl:Class ;
+    rdfs:subClassOf core:Dataset, core:Concept ;
+    rdfs:label "Census Data" ;
+    rdfs:comment "A census data record the connector serves." .
+
+:SocrataDataset a owl:Class ;
+    rdfs:subClassOf core:Dataset, core:Concept ;
+    rdfs:label "Socrata Dataset" ;
+    rdfs:comment "A socrata dataset record the connector serves." .
+
+:SocrataCatalogHit a owl:Class ;
+    rdfs:subClassOf core:SearchHit, core:Concept ;
+    rdfs:label "Socrata Catalog Hit" ;
+    rdfs:comment "A socrata catalog hit record the connector serves." .
+
+:communityGeography a owl:ObjectProperty ;
+    rdfs:label "community geography" ;
+    rdfs:comment "Links a census data to the region it joins on." ;
+    rdfs:domain :CensusData ;
+    rdfs:range core:Region .
+
+:serviceRequestDataset a owl:ObjectProperty ;
+    rdfs:label "service request dataset" ;
+    rdfs:comment "Links a socrata dataset to the dataset it joins on." ;
+    rdfs:domain :SocrataDataset ;
+    rdfs:range core:Dataset .
+
+:communityDataset a owl:ObjectProperty ;
+    rdfs:label "community dataset" ;
+    rdfs:comment "Links a socrata dataset to the dataset it joins on." ;
+    rdfs:domain :SocrataDataset ;
+    rdfs:range core:Dataset .
+
+:placeIdentity a owl:ObjectProperty ;
+    rdfs:label "place identity" ;
+    rdfs:comment "Links a census data to the geopoliticalentity it joins on." ;
+    rdfs:domain :CensusData ;
+    rdfs:range core:GeopoliticalEntity .
+
+:catalogHitIdentity a owl:ObjectProperty ;
+    rdfs:label "catalog hit identity" ;
+    rdfs:comment "Links a socrata catalog hit to the geopoliticalentity it joins on." ;
+    rdfs:domain :SocrataCatalogHit ;
+    rdfs:range core:GeopoliticalEntity .
+
+:settlementRegion a owl:ObjectProperty ;
+    rdfs:label "settlement region" ;
+    rdfs:comment "Links a census data to the region it joins on." ;
+    rdfs:domain :CensusData ;
+    rdfs:range core:Region .
