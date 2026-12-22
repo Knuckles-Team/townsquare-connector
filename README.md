@@ -1,7 +1,5 @@
 # townsquare-connector
 
-![PyPI - Version](https://img.shields.io/pypi/v/townsquare-connector)
-![PyPI - License](https://img.shields.io/pypi/l/townsquare-connector)
 ![GitHub last commit](https://img.shields.io/github/last-commit/Knuckles-Team/townsquare-connector)
 
 > MCP connector for Townsquare.
@@ -43,8 +41,10 @@ Declared in `townsquare_connector/connector_sources.py` and served as `connector
 
 ## Installation
 
+The connector is not on a package index yet, so install it from the repository.
+
 ```bash
-pip install townsquare-connector
+pip install "townsquare-connector @ git+https://github.com/Knuckles-Team/townsquare-connector"
 townsquare-connector --transport stdio
 ```
 
